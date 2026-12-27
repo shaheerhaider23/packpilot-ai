@@ -1,22 +1,54 @@
-import { useState } from 'react';
-
-const INITIAL_PREVIEW_ITEMS = [
-  { id: 'fleece', label: 'Layered fleece jacket', meta: 'Clothing', done: true },
-  { id: 'boots', label: 'Grippy hiking boots', meta: 'Footwear', done: true },
-  { id: 'camera', label: 'Camera & spare battery', meta: 'Activity', done: false },
-];
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  getTrips,
+  toggleItemPacked,
+  TRIPS_CHANGED_EVENT,
+} from '../services/storageService.js';
+import { getTripStats } from '../utils/tripHelpers.js';
 
 function HeroIllustration() {
-  const [items, setItems] = useState(INITIAL_PREVIEW_ITEMS);
+  const [trip, setTrip] = useState(() => getTrips()[0] || null);
 
-  const toggleItem = (id) => {
-    setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, done: !item.done } : item))
+  useEffect(() => {
+    const syncTrip = () => {
+      const savedTrips = getTrips();
+      setTrip((current) =>
+        savedTrips.find((savedTrip) => savedTrip.id === current?.id) ||
+        savedTrips[0] ||
+        null
+      );
+    };
+
+    window.addEventListener('storage', syncTrip);
+    window.addEventListener(TRIPS_CHANGED_EVENT, syncTrip);
+    return () => {
+      window.removeEventListener('storage', syncTrip);
+      window.removeEventListener(TRIPS_CHANGED_EVENT, syncTrip);
+    };
+  }, []);
+
+  const items = Array.isArray(trip?.items) ? trip.items.slice(0, 3) : [];
+  const stats = getTripStats(trip?.items);
+
+  if (!trip) {
+    return (
+      <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+        <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
+          <p className="text-sm font-semibold text-stone-900">No saved trips yet</p>
+          <p className="mt-2 text-sm text-stone-600">
+            Create a trip and its checklist will appear here.
+          </p>
+          <Link
+            to="/create"
+            className="mt-5 inline-flex rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+          >
+            Plan a trip
+          </Link>
+        </div>
+      </div>
     );
-  };
-
-  const completed = items.filter((item) => item.done).length;
-  const percent = Math.round((completed / items.length) * 100);
+  }
 
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
@@ -40,13 +72,20 @@ function HeroIllustration() {
               </svg>
             </div>
             <div>
-              <p className="text-sm font-semibold text-stone-900">Murree, Pakistan</p>
-              <p className="text-xs text-stone-500">5 days &middot; 2 travellers &middot; Adventure</p>
+              <p className="text-sm font-semibold text-stone-900">{trip.destination}</p>
+              <p className="text-xs text-stone-500">
+                {trip.duration} days &middot; {trip.travellers}{' '}
+                {trip.travellers === 1 ? 'traveller' : 'travellers'} &middot;{' '}
+                {trip.travelStyle}
+              </p>
             </div>
           </div>
-          <span className="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700">
-            8&deg;C &ndash; 16&deg;C
-          </span>
+          <Link
+            to={`/trips/${trip.id}`}
+            className="text-xs font-semibold text-brand-700 hover:text-brand-800"
+          >
+            Open list
+          </Link>
         </div>
 
         {/* Minimalist mountain landscape */}
@@ -66,25 +105,28 @@ function HeroIllustration() {
           </svg>
         </div>
 
-        {/* Interactive checklist preview */}
+        {/* Saved checklist preview */}
         <div className="mt-5 space-y-2.5">
           {items.map((item) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => toggleItem(item.id)}
-              aria-pressed={item.done}
+              onClick={() => {
+                const updated = toggleItemPacked(trip.id, item.id);
+                if (updated) setTrip(updated);
+              }}
+              aria-pressed={item.packed}
               className="w-full flex items-center justify-between rounded-lg border border-stone-200/80 bg-paper px-4 py-3 text-left hover:border-brand-200 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <span
                   className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
-                    item.done
+                    item.packed
                       ? 'bg-brand-600 border-brand-600 text-white'
                       : 'bg-white border-stone-300'
                   }`}
                 >
-                  {item.done && (
+                  {item.packed && (
                     <svg
                       className="w-3 h-3"
                       viewBox="0 0 24 24"
@@ -101,26 +143,33 @@ function HeroIllustration() {
                 </span>
                 <span
                   className={`text-sm font-medium ${
-                    item.done ? 'text-stone-400 line-through' : 'text-stone-800'
+                    item.packed ? 'text-stone-400 line-through' : 'text-stone-800'
                   }`}
                 >
-                  {item.label}
+                  {item.name}
                 </span>
               </div>
-              <span className="text-xs text-stone-500">{item.meta}</span>
+              <span className="text-xs text-stone-500">{item.category}</span>
             </button>
           ))}
+          {items.length === 0 && (
+            <p className="rounded-lg border border-stone-200 bg-paper px-4 py-3 text-sm text-stone-500">
+              No checklist items yet.
+            </p>
+          )}
         </div>
 
         <div className="mt-5 pt-4 border-t border-stone-100">
           <div className="flex items-center justify-between text-xs font-medium mb-1.5">
             <span className="text-stone-600">Packing progress</span>
-            <span className="text-brand-700 font-semibold">{percent}% ready</span>
+            <span className="text-brand-700 font-semibold">
+              {stats.percentage}% ready
+            </span>
           </div>
           <div className="h-1.5 w-full rounded-full bg-stone-100 overflow-hidden">
             <div
               className="h-full rounded-full bg-brand-600 transition-all duration-300"
-              style={{ width: `${percent}%` }}
+              style={{ width: `${stats.percentage}%` }}
             />
           </div>
         </div>

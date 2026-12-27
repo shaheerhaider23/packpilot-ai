@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import TripCard from '../components/TripCard.jsx';
 import { MapPinIcon, PlusIcon } from '../components/Icons.jsx';
-import { deleteTrip, getTrips } from '../services/storageService.js';
+import {
+  deleteTrip,
+  getTrips,
+  TRIPS_CHANGED_EVENT,
+} from '../services/storageService.js';
 import { getTripStats } from '../utils/tripHelpers.js';
 
 function MyTripsPage() {
@@ -13,9 +17,11 @@ function MyTripsPage() {
   useEffect(() => {
     const syncTrips = () => setTrips(getTrips());
     window.addEventListener('storage', syncTrips);
+    window.addEventListener(TRIPS_CHANGED_EVENT, syncTrips);
     window.addEventListener('focus', syncTrips);
     return () => {
       window.removeEventListener('storage', syncTrips);
+      window.removeEventListener(TRIPS_CHANGED_EVENT, syncTrips);
       window.removeEventListener('focus', syncTrips);
     };
   }, []);

@@ -3,6 +3,7 @@ import { generateId } from '../utils/tripHelpers.js';
 
 const TRIPS_KEY = 'packpilot_trips_v1';
 const SEEDED_KEY = 'packpilot_seeded_v1';
+export const TRIPS_CHANGED_EVENT = 'packpilot:trips-changed';
 
 /**
  * Loads all saved trips from browser Local Storage.
@@ -39,6 +40,9 @@ export function saveTrips(trips) {
   try {
     localStorage.setItem(TRIPS_KEY, JSON.stringify(trips));
     localStorage.setItem(SEEDED_KEY, 'true');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event(TRIPS_CHANGED_EVENT));
+    }
   } catch (error) {
     console.error('Failed to save trips to Local Storage:', error);
   }

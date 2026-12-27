@@ -37,6 +37,7 @@ import {
   updateTripPackingList,
   setAllItemsPacked,
   deleteTrip,
+  TRIPS_CHANGED_EVENT,
 } from '../src/services/storageService.js';
 import { generatePackingListWithGemini } from '../src/services/geminiService.js';
 import {
@@ -432,6 +433,36 @@ describe('storageService lifecycle & corruption safety', () => {
     // Deleting all trips keeps storage empty without re-seeding
     for (const t of getTrips()) deleteTrip(t.id);
     assert.equal(getTrips().length, 0);
+  });
+
+  test('notifies open views when saved trips change in the current tab', () => {
+    const originalWindow = globalThis.window;
+    const events = [];
+    globalThis.window = {
+      dispatchEvent(event) {
+        events.push(event.type);
+      },
+    };
+
+    try {
+      const trip = {
+        id: 'trip-sync-1',
+        destination: 'Lahore, Pakistan',
+        items: [],
+      };
+
+      addTrip(trip);
+      assert.equal(events.at(-1), TRIPS_CHANGED_EVENT);
+      deleteTrip(trip.id);
+      assert.equal(events.at(-1), TRIPS_CHANGED_EVENT);
+      assert.equal(getTrips().some((savedTrip) => savedTrip.id === trip.id), false);
+    } finally {
+      if (originalWindow === undefined) {
+        delete globalThis.window;
+      } else {
+        globalThis.window = originalWindow;
+      }
+    }
   });
 
   test('handles corrupted JSON and missing items arrays safely', () => {

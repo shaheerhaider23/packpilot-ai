@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import AddCustomItemForm from '../components/AddCustomItemForm.jsx';
 import ChecklistItem from '../components/ChecklistItem.jsx';
 import PackingProgress from '../components/PackingProgress.jsx';
@@ -21,6 +21,7 @@ import {
   removeCustomItem,
   setAllItemsPacked,
   toggleItemPacked,
+  TRIPS_CHANGED_EVENT,
   updateTripPackingList,
 } from '../services/storageService.js';
 import { fetchDestinationWeather } from '../services/weatherService.js';
@@ -35,11 +36,8 @@ import { generateWeatherSuggestions } from '../utils/weatherRecommendations.js';
 
 function PackingResultsPage() {
   const { tripId } = useParams();
-  const location = useLocation();
 
-  const [trip, setTrip] = useState(
-    () => getTripById(tripId) || location.state?.trip || null
-  );
+  const [trip, setTrip] = useState(() => getTripById(tripId));
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const [weatherLoading, setWeatherLoading] = useState(false);
@@ -54,14 +52,24 @@ function PackingResultsPage() {
   const autoGenStartedForTrip = useRef(null);
 
   useEffect(() => {
-    const loaded = getTripById(tripId) || location.state?.trip || null;
+    const loaded = getTripById(tripId);
     setTrip(loaded);
     setSelectedCategory('All');
     setWeatherReady(false);
     setWeatherState(null);
     setAiError(loaded?.aiError || '');
     autoGenStartedForTrip.current = null;
-  }, [tripId, location.state]);
+  }, [tripId]);
+
+  useEffect(() => {
+    const syncTrip = () => setTrip(getTripById(tripId));
+    window.addEventListener('storage', syncTrip);
+    window.addEventListener(TRIPS_CHANGED_EVENT, syncTrip);
+    return () => {
+      window.removeEventListener('storage', syncTrip);
+      window.removeEventListener(TRIPS_CHANGED_EVENT, syncTrip);
+    };
+  }, [tripId]);
 
   useEffect(() => {
     if (!trip) return;
