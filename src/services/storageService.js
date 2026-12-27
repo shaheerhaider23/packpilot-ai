@@ -81,7 +81,8 @@ export function toggleItemPacked(tripId, itemId) {
 
   const updatedTrips = trips.map((trip) => {
     if (trip.id !== tripId) return trip;
-    const nextItems = trip.items.map((item) =>
+    const safeItems = Array.isArray(trip.items) ? trip.items : [];
+    const nextItems = safeItems.map((item) =>
       item.id === itemId ? { ...item, packed: !item.packed } : item
     );
     updatedTrip = { ...trip, items: nextItems };
@@ -102,17 +103,24 @@ export function addCustomItem(tripId, newItemData) {
   const newItem = {
     id: generateId('custom'),
     category: newItemData.category,
-    name: newItemData.name.trim(),
-    quantity: newItemData.quantity.trim() || '1',
-    reason: newItemData.reason.trim() || 'Custom item added by traveller.',
+    name: String(newItemData.name || '').trim().slice(0, 120),
+    quantity: String(newItemData.quantity || '').trim().slice(0, 30) || '1',
+    reason:
+      String(newItemData.reason || '').trim().slice(0, 260) ||
+      'Custom item added by traveller.',
     important: Boolean(newItemData.important),
     packed: false,
     isCustom: true,
   };
 
+  if (!newItem.name) {
+    return getTripById(tripId);
+  }
+
   const updatedTrips = trips.map((trip) => {
     if (trip.id !== tripId) return trip;
-    updatedTrip = { ...trip, items: [...trip.items, newItem] };
+    const safeItems = Array.isArray(trip.items) ? trip.items : [];
+    updatedTrip = { ...trip, items: [...safeItems, newItem] };
     return updatedTrip;
   });
 
@@ -129,7 +137,8 @@ export function removeCustomItem(tripId, itemId) {
 
   const updatedTrips = trips.map((trip) => {
     if (trip.id !== tripId) return trip;
-    const nextItems = trip.items.filter((item) => item.id !== itemId);
+    const safeItems = Array.isArray(trip.items) ? trip.items : [];
+    const nextItems = safeItems.filter((item) => item.id !== itemId);
     updatedTrip = { ...trip, items: nextItems };
     return updatedTrip;
   });

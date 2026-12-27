@@ -2,9 +2,8 @@ import { generateId } from './tripHelpers.js';
 
 /**
  * Generates a realistic, structured sample packing list based on trip details.
- *
- * NOTE: Stage 2 uses local sample logic only. In Stage 3, this interface can
- * be swapped with the Gemini API service without changing the UI components.
+ * Used for initial demo trips and as an automatic offline/error fallback
+ * when Gemini AI is unavailable.
  */
 export function generateSamplePackingList({
   destination,
@@ -492,6 +491,7 @@ export function createSampleTrips() {
       travellers: 2,
       travelStyle: 'Adventure',
       activities: ['Sightseeing', 'Hiking', 'Photography'],
+      source: 'sample',
       createdAt: '2026-12-27T10:00:00.000Z',
       items: murreeItems,
     },
@@ -504,6 +504,7 @@ export function createSampleTrips() {
       travellers: 1,
       travelStyle: 'Comfortable',
       activities: ['Sightseeing', 'Shopping', 'Beach activities'],
+      source: 'sample',
       createdAt: '2026-12-26T14:30:00.000Z',
       items: dubaiItems,
     },

@@ -53,6 +53,7 @@ function AddCustomItemForm({ onAddItem }) {
           <input
             id="custom-item-name"
             type="text"
+            maxLength={120}
             value={name}
             onChange={(e) => {
               setName(e.target.value);
@@ -94,6 +95,7 @@ function AddCustomItemForm({ onAddItem }) {
           <input
             id="custom-item-qty"
             type="text"
+            maxLength={30}
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
             placeholder="e.g., 1, 2 pairs"
@@ -105,6 +107,7 @@ function AddCustomItemForm({ onAddItem }) {
       <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-3">
         <input
           type="text"
+          maxLength={260}
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder="Optional note (e.g., Needed for overnight bus)"

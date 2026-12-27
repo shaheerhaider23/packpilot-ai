@@ -23,11 +23,16 @@ function DashboardPage() {
     setTrips(remaining);
   };
 
-  const totalItems = trips.reduce((sum, trip) => sum + trip.items.length, 0);
+  const now = new Date();
+  const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const totalItems = trips.reduce((sum, trip) => sum + getTripStats(trip.items).total, 0);
   const totalPacked = trips.reduce(
-    (sum, trip) => sum + trip.items.filter((item) => item.packed).length,
+    (sum, trip) => sum + getTripStats(trip.items).packed,
     0
   );
+  const upcomingTrips = trips.filter(
+    (trip) => trip.departureDate && trip.departureDate >= todayIso
+  ).length;
   const overallPercentage =
     totalItems === 0 ? 0 : Math.round((totalPacked / totalItems) * 100);
   const completedTrips = trips.filter((trip) => {
@@ -69,7 +74,9 @@ function DashboardPage() {
             Total Trips
           </p>
           <p className="mt-2 text-3xl font-bold text-slate-900">{trips.length}</p>
-          <p className="mt-1 text-xs text-slate-500">Saved in Local Storage</p>
+          <p className="mt-1 text-xs text-slate-500">
+            {upcomingTrips} upcoming &middot; Saved locally
+          </p>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">

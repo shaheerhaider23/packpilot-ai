@@ -35,8 +35,8 @@ function Footer() {
         </div>
 
         <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
-          <p>Final-Year University AI Project &middot; Stage 2 Frontend Prototype</p>
-          <p>Sample data mode &middot; Saved locally in your browser</p>
+          <p>Final-Year University AI Project &middot; PackPilot AI</p>
+          <p>Open-Meteo Weather &middot; Gemini AI &middot; Saved locally in your browser</p>
         </div>
       </div>
     </footer>

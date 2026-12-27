@@ -5,6 +5,7 @@ import {
   TRAVEL_STYLES,
   calculateDuration,
   generateId,
+  isValidIsoDate,
 } from '../utils/tripHelpers.js';
 import { addTrip } from '../services/storageService.js';
 import { searchLocations } from '../services/weatherService.js';
@@ -90,17 +91,21 @@ function CreateTripPage() {
 
     if (!departureDate) {
       nextErrors.departureDate = 'Please select a departure date.';
+    } else if (!isValidIsoDate(departureDate)) {
+      nextErrors.departureDate = 'Please enter a valid calendar date.';
     }
 
     if (!returnDate) {
       nextErrors.returnDate = 'Please select a return date.';
+    } else if (!isValidIsoDate(returnDate)) {
+      nextErrors.returnDate = 'Please enter a valid calendar date.';
     } else if (departureDate && returnDate < departureDate) {
       nextErrors.returnDate = 'Return date cannot be earlier than departure date.';
     }
 
     const travellerNum = Number(travellers);
-    if (!Number.isFinite(travellerNum) || travellerNum < 1 || travellerNum > 20) {
-      nextErrors.travellers = 'Enter between 1 and 20 travellers.';
+    if (!Number.isInteger(travellerNum) || travellerNum < 1 || travellerNum > 20) {
+      nextErrors.travellers = 'Enter a whole number between 1 and 20 travellers.';
     }
 
     if (activities.length === 0) {
@@ -164,8 +169,9 @@ function CreateTripPage() {
           Plan a New Packing List
         </h1>
         <p className="mt-2 text-sm text-slate-600">
-          Tell us about your upcoming trip and we will build a tailored sample
-          packing checklist you can customize and save.
+          Tell us about your upcoming trip and PackPilot AI will pair live
+          Open-Meteo weather with a personalized packing checklist you can
+          customize and save.
         </p>
       </div>
 

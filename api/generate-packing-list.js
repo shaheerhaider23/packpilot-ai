@@ -2,6 +2,20 @@ import { validateAiPackingResponse } from '../src/utils/packingValidator.js';
 
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 const GEMINI_TIMEOUT_MS = 20000;
+const ALLOWED_TRAVEL_STYLES = new Set(['Budget', 'Comfortable', 'Adventure', 'Business']);
+
+function isValidCalendarDate(dateString) {
+  if (typeof dateString !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+    return false;
+  }
+  const [year, month, day] = dateString.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  return (
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+  );
+}
 
 function sendJson(res, status, payload) {
   res.statusCode = status;
@@ -10,7 +24,7 @@ function sendJson(res, status, payload) {
 }
 
 function validateTripInput(body) {
-  if (!body || typeof body !== 'object') {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return 'Request body must be a JSON object.';
   }
 
@@ -21,7 +35,7 @@ function validateTripInput(body) {
 
   const departureDate = typeof body.departureDate === 'string' ? body.departureDate.trim() : '';
   const returnDate = typeof body.returnDate === 'string' ? body.returnDate.trim() : '';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(departureDate) || !/^\d{4}-\d{2}-\d{2}$/.test(returnDate)) {
+  if (!isValidCalendarDate(departureDate) || !isValidCalendarDate(returnDate)) {
     return 'Please provide valid departure and return dates (YYYY-MM-DD).';
   }
   if (returnDate < departureDate) {
@@ -29,22 +43,29 @@ function validateTripInput(body) {
   }
 
   const duration = Number(body.duration);
-  if (!Number.isFinite(duration) || duration < 1 || duration > 365) {
-    return 'Trip duration must be between 1 and 365 days.';
+  if (!Number.isInteger(duration) || duration < 1 || duration > 365) {
+    return 'Trip duration must be a whole number between 1 and 365 days.';
   }
 
   const travellers = Number(body.travellers);
-  if (!Number.isFinite(travellers) || travellers < 1 || travellers > 20) {
-    return 'Number of travellers must be between 1 and 20.';
+  if (!Number.isInteger(travellers) || travellers < 1 || travellers > 20) {
+    return 'Number of travellers must be a whole number between 1 and 20.';
   }
 
   const travelStyle = typeof body.travelStyle === 'string' ? body.travelStyle.trim() : '';
-  if (!travelStyle) {
-    return 'Travel style is required.';
+  if (!ALLOWED_TRAVEL_STYLES.has(travelStyle)) {
+    return 'Travel style must be Budget, Comfortable, Adventure, or Business.';
   }
 
   if (!Array.isArray(body.activities) || body.activities.length === 0) {
     return 'Please provide at least one planned activity.';
+  }
+
+  const cleanActivities = body.activities
+    .filter((act) => typeof act === 'string' && act.trim().length > 0)
+    .slice(0, 15);
+  if (cleanActivities.length === 0) {
+    return 'Activities must contain at least one valid activity name.';
   }
 
   return null;

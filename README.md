@@ -10,14 +10,16 @@ A university final-year AI project that helps travellers create personalized pac
 - **Weather-Based Packing Suggestions** — Dynamic suggestions generated strictly from real forecast metrics with deduplication and one-click **Add to Checklist**.
 - **AI Packing List Generation (Google Gemini)** — Secure server-side endpoint (`POST /api/generate-packing-list`) using `gemini-3.5-flash-lite` returning validated structured JSON across 6 categories, with automatic fallback to local sample generation.
 - **Interactive Checklist & Local Storage** — Toggle packed/unpacked, add/remove custom items, mark all packed or reset, filter by category, track progress live, and persist everything in the browser.
-- **Print / Export PDF** — Clean `@media print` stylesheet for saving any packing list as a PDF via the browser.
+- **PDF Export & Print View (`jsPDF`)** — Download branded, multi-page A4 packing lists (`PackPilot_<City>_Packing_List.pdf`) offline with progress, weather summary, custom items, and checked statuses, or print cleanly with `@media print`.
 
 ## Tech Stack
 
 - **Frontend:** React 19, Vite 6, Tailwind CSS v4, React Router v7
 - **Weather API:** Open-Meteo Geocoding & Forecast APIs (free, no key required)
 - **AI API:** Google Gemini API (`gemini-3.5-flash-lite`) via Vercel Serverless Function
+- **PDF Export:** `jsPDF` (lazy-loaded on demand)
 - **Persistence:** Browser Local Storage
+- **Testing:** Node built-in test runner (`node --test`)
 - **Deployment:** Vercel (`vercel.json` configured)
 
 ## Project Structure
@@ -32,10 +34,12 @@ packpilot_ai/
 │   ├── components/                # Navbar, Footer, TripCard, WeatherSection, ChecklistItem, etc.
 │   ├── pages/                     # Landing, Dashboard, MyTrips, CreateTrip, PackingResults, NotFound
 │   ├── services/                  # weatherService, geminiService, storageService
-│   ├── utils/                     # tripHelpers, packingGenerator, packingValidator, weatherRecommendations
+│   ├── utils/                     # tripHelpers, packingGenerator, packingValidator, weatherRecommendations, pdfExporter
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
+├── tests/
+│   └── packpilot.test.js          # Automated unit & mocked integration tests
 ├── .env.example
 ├── vercel.json
 ├── vite.config.js
@@ -59,7 +63,11 @@ packpilot_ai/
    ```bash
    npm run dev
    ```
-4. Build for production:
+4. Run automated tests:
+   ```bash
+   npm test
+   ```
+5. Build for production:
    ```bash
    npm run build
    ```

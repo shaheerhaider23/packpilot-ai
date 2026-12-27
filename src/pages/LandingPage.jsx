@@ -99,7 +99,7 @@ function LandingPage() {
               </div>
 
               <p className="mt-5 text-xs text-slate-500">
-                Stage 2 frontend prototype &middot; Uses sample packing data with full Local Storage persistence.
+                Powered by Open-Meteo live weather, Google Gemini AI, Local Storage, and instant PDF export.
               </p>
             </div>
 

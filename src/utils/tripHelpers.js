@@ -42,11 +42,28 @@ export const ACTIVITY_OPTIONS = [
 ];
 
 /**
+ * Validates that a YYYY-MM-DD string represents a real calendar date
+ * (rejects invalid dates like 2027-02-30 or 2027-13-01).
+ */
+export function isValidIsoDate(dateString) {
+  if (typeof dateString !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+    return false;
+  }
+  const [year, month, day] = dateString.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  return (
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+  );
+}
+
+/**
  * Calculates trip duration in days between departure and return dates.
- * Returns 0 if dates are missing or return date is before departure date.
+ * Returns 0 if dates are missing, invalid, or return date is before departure date.
  */
 export function calculateDuration(departureDate, returnDate) {
-  if (!departureDate || !returnDate) return 0;
+  if (!isValidIsoDate(departureDate) || !isValidIsoDate(returnDate)) return 0;
   const start = new Date(departureDate + 'T00:00:00');
   const end = new Date(returnDate + 'T00:00:00');
   const diffMs = end.getTime() - start.getTime();
@@ -60,8 +77,8 @@ export function calculateDuration(departureDate, returnDate) {
  */
 export function formatDate(dateString) {
   if (!dateString) return 'Not set';
+  if (!isValidIsoDate(dateString)) return String(dateString);
   const date = new Date(dateString + 'T00:00:00');
-  if (Number.isNaN(date.getTime())) return dateString;
   return date.toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
@@ -73,11 +90,12 @@ export function formatDate(dateString) {
  * Computes packing checklist statistics for a single trip.
  */
 export function getTripStats(items = []) {
-  const total = items.length;
-  const packed = items.filter((item) => item.packed).length;
+  const safeItems = Array.isArray(items) ? items : [];
+  const total = safeItems.length;
+  const packed = safeItems.filter((item) => item.packed).length;
   const remaining = total - packed;
   const percentage = total === 0 ? 0 : Math.round((packed / total) * 100);
-  const importantUnpacked = items.filter((item) => item.important && !item.packed);
+  const importantUnpacked = safeItems.filter((item) => item.important && !item.packed);
 
   return {
     total,

@@ -90,7 +90,10 @@ function PackingResultsPage() {
     trip?.destination,
     trip?.departureDate,
     trip?.returnDate,
-    trip?.location,
+    trip?.location?.latitude,
+    trip?.location?.longitude,
+    trip?.location?.name,
+    trip?.location?.country,
     weatherRefreshKey,
   ]);
 
@@ -120,10 +123,13 @@ function PackingResultsPage() {
         }
         setAiError('');
       } else {
-        // Fallback to local sample generator so the app stays fully usable
+        // Fallback to local sample generator so the app stays fully usable.
+        // If this trip already had an AI-generated list (e.g. user clicked Regenerate
+        // while offline or over quota), preserve its existing items and 'ai' metadata.
         const hasExistingItems =
           Array.isArray(currentTrip.items) &&
           currentTrip.items.some((item) => !item.isCustom);
+        const keepExistingAi = hasExistingItems && currentTrip.source === 'ai';
         const fallbackItems = hasExistingItems
           ? currentTrip.items.filter((item) => !item.isCustom)
           : generateSamplePackingList(currentTrip);
@@ -133,9 +139,9 @@ function PackingResultsPage() {
           summary:
             currentTrip.summary ||
             'Sample packing list generated locally because Gemini AI could not be reached.',
-          source: 'sample',
+          source: keepExistingAi ? 'ai' : 'sample',
           aiError: result.message,
-          aiModel: '',
+          aiModel: keepExistingAi ? currentTrip.aiModel || '' : '',
         });
         if (updated) {
           setTrip(updated);
@@ -236,13 +242,13 @@ function PackingResultsPage() {
     if (updated) setTrip(updated);
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     if (!trip || trip.items.length === 0 || isGenerating) return;
     setPdfLoading(true);
     setPdfError('');
 
     try {
-      exportTripToPdf(trip, weatherState);
+      await exportTripToPdf(trip, weatherState);
     } catch (error) {
       console.error('PDF export failed:', error);
       setPdfError(
@@ -378,7 +384,9 @@ function PackingResultsPage() {
             <AlertIcon className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-bold text-amber-900">
-                AI generation unavailable &mdash; showing Sample Packing List
+                {isAiGenerated
+                  ? 'Could not regenerate list — keeping your saved AI packing list'
+                  : 'AI generation unavailable — showing Sample Packing List'}
               </p>
               <p className="mt-0.5 text-xs text-amber-800 leading-relaxed">
                 {aiError}

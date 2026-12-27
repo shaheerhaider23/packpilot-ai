@@ -25,14 +25,17 @@ function ChecklistItem({ item, onToggle, onRemoveCustom }) {
 
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <span
+          <button
+            type="button"
             onClick={() => onToggle(item.id)}
-            className={`text-sm font-semibold cursor-pointer ${
-              item.packed ? 'text-slate-400 line-through' : 'text-slate-900'
+            className={`text-left text-sm font-semibold transition-colors ${
+              item.packed
+                ? 'text-slate-400 line-through'
+                : 'text-slate-900 hover:text-teal-700'
             }`}
           >
             {item.name}
-          </span>
+          </button>
 
           <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
             Qty: {item.quantity}

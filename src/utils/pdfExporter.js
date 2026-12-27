@@ -1,4 +1,3 @@
-import { jsPDF } from 'jspdf';
 import {
   PACKING_CATEGORIES,
   formatDate,
@@ -38,12 +37,15 @@ export function buildPdfFilename(destination = 'Trip') {
  * Draws the shared PDF document builder so it can be reused by both
  * browser download (`exportTripToPdf`) and automated Node verification tests.
  */
-export function createTripPdfDocument(trip, weatherState = null) {
+export function createTripPdfDocument(trip, weatherState = null, JsPdfConstructor = null) {
   if (!trip || !Array.isArray(trip.items) || trip.items.length === 0) {
     throw new Error('No packing list items are available to export.');
   }
+  if (!JsPdfConstructor) {
+    throw new Error('PDF generator library failed to load.');
+  }
 
-  const doc = new jsPDF({
+  const doc = new JsPdfConstructor({
     orientation: 'portrait',
     unit: 'mm',
     format: 'a4',
@@ -210,7 +212,7 @@ export function createTripPdfDocument(trip, weatherState = null) {
       weatherParts.push(`Condition: ${forecastSummary.primaryCondition}`);
     }
     if (forecastSummary.tempMin !== null && forecastSummary.tempMax !== null) {
-      weatherParts.push(`Temp: ${forecastSummary.tempMin}C to ${forecastSummary.tempMax}C`);
+      weatherParts.push(`Temp: ${forecastSummary.tempMin}°C to ${forecastSummary.tempMax}°C`);
     }
     if (forecastSummary.maxRainProb !== null) {
       weatherParts.push(`Max Rain Chance: ${forecastSummary.maxRainProb}%`);
@@ -393,10 +395,12 @@ export function createTripPdfDocument(trip, weatherState = null) {
 
 /**
  * Generates and downloads a formatted PDF of the currently saved trip.
+ * Lazy-loads jsPDF only when the user clicks Download PDF to keep the main bundle small.
  * Does NOT make any Gemini API request.
  */
-export function exportTripToPdf(trip, weatherState = null) {
-  const doc = createTripPdfDocument(trip, weatherState);
+export async function exportTripToPdf(trip, weatherState = null) {
+  const { jsPDF } = await import('jspdf');
+  const doc = createTripPdfDocument(trip, weatherState, jsPDF);
   const filename = buildPdfFilename(trip.destination);
   doc.save(filename);
   return filename;
