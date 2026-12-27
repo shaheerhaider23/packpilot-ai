@@ -1,0 +1,46 @@
+import { Link } from 'react-router-dom';
+import { LogoIcon } from './Icons.jsx';
+
+function Footer() {
+  return (
+    <footer className="bg-white border-t border-slate-200 mt-auto">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-600 text-white">
+              <LogoIcon className="w-4 h-4" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-slate-900">PackPilot AI</p>
+              <p className="text-xs text-slate-500">
+                Your Intelligent Travel Packing Planner
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-sm text-slate-600">
+            <Link to="/" className="hover:text-teal-700 transition-colors">
+              Home
+            </Link>
+            <Link to="/dashboard" className="hover:text-teal-700 transition-colors">
+              Dashboard
+            </Link>
+            <Link to="/create" className="hover:text-teal-700 transition-colors">
+              Create Trip
+            </Link>
+            <Link to="/trips" className="hover:text-teal-700 transition-colors">
+              My Trips
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+          <p>Final-Year University AI Project &middot; Stage 2 Frontend Prototype</p>
+          <p>Sample data mode &middot; Saved locally in your browser</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default Footer;
