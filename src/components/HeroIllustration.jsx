@@ -2,12 +2,12 @@ function HeroIllustration() {
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
       {/* Main preview card representing PackPilot AI planning experience */}
-      <div className="bg-white border border-slate-200 rounded-3xl shadow-lg p-5 sm:p-6">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+      <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6">
+        <div className="flex items-center justify-between pb-4 border-b border-stone-100">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700">
+            <div className="w-9 h-9 rounded-lg bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-700">
               <svg
-                className="w-5 h-5"
+                className="w-4 h-4"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -21,40 +21,34 @@ function HeroIllustration() {
               </svg>
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-900">Murree, Pakistan</p>
-              <p className="text-xs text-slate-500">5 days &middot; 2 travellers &middot; Adventure</p>
+              <p className="text-sm font-semibold text-stone-900">Murree, Pakistan</p>
+              <p className="text-xs text-stone-500">5 days &middot; 2 travellers &middot; Adventure</p>
             </div>
           </div>
-          <span className="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700 border border-sky-100">
-            8&deg;C – 16&deg;C
+          <span className="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700">
+            8&deg;C &ndash; 16&deg;C
           </span>
         </div>
 
-        {/* Clean stylized mountain & suitcase banner */}
-        <div className="mt-4 rounded-2xl overflow-hidden bg-slate-50 border border-slate-100">
+        {/* Minimalist mountain landscape */}
+        <div className="mt-4 rounded-xl overflow-hidden bg-stone-100 border border-stone-200">
           <svg
-            viewBox="0 0 420 150"
-            className="w-full h-36 object-cover block"
+            viewBox="0 0 420 140"
+            className="w-full h-32 object-cover block"
             role="img"
             aria-label="Mountain travel destination illustration"
           >
-            <rect width="420" height="150" fill="#e0f2fe" />
-            <circle cx="330" cy="42" r="22" fill="#fde68a" />
-            <path d="M0 120 L85 52 L165 110 L245 40 L345 118 L420 75 L420 150 L0 150 Z" fill="#99f6e4" />
-            <path d="M0 132 L110 68 L205 125 L300 58 L420 128 L420 150 L0 150 Z" fill="#0d9488" />
-            <path d="M245 40 L272 62 L248 58 L228 66 Z" fill="#f8fafc" />
-            <path d="M85 52 L106 69 L88 66 L70 72 Z" fill="#f8fafc" />
-            {/* Stylized cabin path & pine dots */}
-            <path d="M180 150 Q210 125 235 120 T290 150" fill="#ccfbf1" opacity="0.65" />
-            <rect x="42" y="102" width="18" height="22" rx="4" fill="#0284c7" />
-            <rect x="47" y="96" width="8" height="6" rx="2" fill="#0369a1" />
-            <circle cx="46" cy="126" r="2" fill="#0f172a" />
-            <circle cx="56" cy="126" r="2" fill="#0f172a" />
+            <rect width="420" height="140" fill="#f3f1eb" />
+            <circle cx="330" cy="38" r="18" fill="#e5d4b3" />
+            <path d="M0 112 L90 48 L170 104 L250 36 L345 110 L420 70 L420 140 L0 140 Z" fill="#c7d8ce" />
+            <path d="M0 124 L115 62 L210 118 L305 52 L420 120 L420 140 L0 140 Z" fill="#1e4d3b" />
+            <path d="M250 36 L275 57 L252 53 L233 61 Z" fill="#faf9f6" />
+            <path d="M90 48 L110 64 L92 61 L75 67 Z" fill="#faf9f6" />
           </svg>
         </div>
 
         {/* Mini checklist preview */}
-        <div className="mt-4 space-y-2.5">
+        <div className="mt-4 space-y-2">
           {[
             { label: 'Layered fleece jacket', meta: 'Clothing', done: true },
             { label: 'Grippy hiking boots', meta: 'Footwear', done: true },
@@ -62,14 +56,14 @@ function HeroIllustration() {
           ].map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5"
+              className="flex items-center justify-between rounded-lg border border-stone-200/80 bg-paper px-3.5 py-2.5"
             >
               <div className="flex items-center gap-3">
                 <span
-                  className={`w-5 h-5 rounded-md flex items-center justify-center border ${
+                  className={`w-4 h-4 rounded flex items-center justify-center border ${
                     item.done
-                      ? 'bg-teal-600 border-teal-600 text-white'
-                      : 'bg-white border-slate-300'
+                      ? 'bg-brand-600 border-brand-600 text-white'
+                      : 'bg-white border-stone-300'
                   }`}
                 >
                   {item.done && (
@@ -88,24 +82,24 @@ function HeroIllustration() {
                 </span>
                 <span
                   className={`text-sm font-medium ${
-                    item.done ? 'text-slate-400 line-through' : 'text-slate-800'
+                    item.done ? 'text-stone-400 line-through' : 'text-stone-800'
                   }`}
                 >
                   {item.label}
                 </span>
               </div>
-              <span className="text-xs font-medium text-slate-500">{item.meta}</span>
+              <span className="text-xs text-stone-500">{item.meta}</span>
             </div>
           ))}
         </div>
 
-        <div className="mt-4 pt-4 border-t border-slate-100">
-          <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
-            <span className="text-slate-600">Packing progress</span>
-            <span className="text-teal-700">67% ready</span>
+        <div className="mt-4 pt-4 border-t border-stone-100">
+          <div className="flex items-center justify-between text-xs font-medium mb-1.5">
+            <span className="text-stone-600">Packing progress</span>
+            <span className="text-brand-700 font-semibold">67% ready</span>
           </div>
-          <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-            <div className="h-full w-2/3 rounded-full bg-teal-600" />
+          <div className="h-1.5 w-full rounded-full bg-stone-100 overflow-hidden">
+            <div className="h-full w-2/3 rounded-full bg-brand-600" />
           </div>
         </div>
       </div>

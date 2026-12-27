@@ -5,8 +5,8 @@ function ChecklistItem({ item, onToggle, onRemoveCustom }) {
     <div
       className={`flex items-start gap-3.5 rounded-xl border p-4 transition-colors ${
         item.packed
-          ? 'bg-slate-50 border-slate-200'
-          : 'bg-white border-slate-200 hover:border-teal-300'
+          ? 'bg-paper border-stone-200'
+          : 'bg-white border-stone-200 hover:border-brand-300'
       }`}
     >
       <button
@@ -16,8 +16,8 @@ function ChecklistItem({ item, onToggle, onRemoveCustom }) {
         aria-label={item.packed ? `Unmark ${item.name}` : `Mark ${item.name} as packed`}
         className={`mt-0.5 shrink-0 w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
           item.packed
-            ? 'bg-teal-600 border-teal-600 text-white'
-            : 'bg-white border-slate-300 hover:border-teal-500'
+            ? 'bg-brand-600 border-brand-600 text-white'
+            : 'bg-white border-stone-300 hover:border-brand-500'
         }`}
       >
         {item.packed && <CheckIcon className="w-3.5 h-3.5" />}
@@ -30,14 +30,14 @@ function ChecklistItem({ item, onToggle, onRemoveCustom }) {
             onClick={() => onToggle(item.id)}
             className={`text-left text-sm font-semibold transition-colors ${
               item.packed
-                ? 'text-slate-400 line-through'
-                : 'text-slate-900 hover:text-teal-700'
+                ? 'text-stone-400 line-through'
+                : 'text-stone-900 hover:text-brand-700'
             }`}
           >
             {item.name}
           </button>
 
-          <span className="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+          <span className="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-700">
             Qty: {item.quantity}
           </span>
 
@@ -48,7 +48,7 @@ function ChecklistItem({ item, onToggle, onRemoveCustom }) {
           )}
 
           {item.isCustom && (
-            <span className="inline-flex items-center rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 text-xs font-medium text-sky-700">
+            <span className="inline-flex items-center rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 text-xs font-medium text-stone-700">
               Custom
             </span>
           )}
@@ -56,7 +56,7 @@ function ChecklistItem({ item, onToggle, onRemoveCustom }) {
 
         <p
           className={`mt-1 text-xs leading-relaxed ${
-            item.packed ? 'text-slate-400' : 'text-slate-600'
+            item.packed ? 'text-stone-400' : 'text-stone-600'
           }`}
         >
           {item.reason}
@@ -68,7 +68,7 @@ function ChecklistItem({ item, onToggle, onRemoveCustom }) {
           className={`hidden sm:inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
             item.packed
               ? 'bg-emerald-50 text-emerald-700'
-              : 'bg-slate-100 text-slate-600'
+              : 'bg-stone-100 text-stone-600'
           }`}
         >
           {item.packed ? 'Packed' : 'Unpacked'}
@@ -78,7 +78,7 @@ function ChecklistItem({ item, onToggle, onRemoveCustom }) {
           <button
             type="button"
             onClick={() => onRemoveCustom(item.id)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+            className="p-1.5 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
             aria-label={`Remove custom item ${item.name}`}
             title="Remove custom item"
           >

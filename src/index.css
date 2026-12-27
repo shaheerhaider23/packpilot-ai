@@ -1,7 +1,23 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-50: #f2f7f4;
+  --color-brand-100: #e0ece5;
+  --color-brand-200: #c2d9cc;
+  --color-brand-600: #1e4d3b;
+  --color-brand-700: #173d2f;
+  --color-brand-800: #112e23;
+  --color-brand-900: #0c2119;
+  --color-paper: #faf9f6;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: #faf9f6;
+  color: #1c1917;
 }
 
 @media print {
@@ -13,7 +29,7 @@ html {
 
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #1c1917 !important;
   }
 
   main {

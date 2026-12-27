@@ -11,16 +11,16 @@ function WeatherSuggestionsSection({
 
   return (
     <section
-      className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"
+      className="bg-white border border-stone-200 rounded-xl p-6 "
       aria-label="Weather-based packing suggestions"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-100">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 inline-flex items-center gap-2">
-            <CloudSunIcon className="w-5 h-5 text-teal-600" />
+          <h2 className="text-lg font-bold text-stone-900 inline-flex items-center gap-2">
+            <CloudSunIcon className="w-5 h-5 text-brand-600" />
             Weather-Based Packing Suggestions
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-stone-500">
             Generated from your live Open-Meteo forecast. Add any item directly
             to your checklist in one click.
           </p>
@@ -44,29 +44,29 @@ function WeatherSuggestionsSection({
           {suggestions.map((item) => (
             <div
               key={item.id}
-              className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
+              className="rounded-xl border border-stone-200 bg-paper/70 p-4 flex flex-col justify-between gap-3"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-slate-900">{item.name}</h3>
-                  <span className="inline-flex items-center rounded-md bg-sky-50 border border-sky-200 px-2 py-0.5 text-xs font-semibold text-sky-700">
+                  <h3 className="text-sm font-bold text-stone-900">{item.name}</h3>
+                  <span className="inline-flex items-center rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 text-xs font-semibold text-stone-700">
                     {item.trigger}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
                   {item.reason}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
-                <p className="text-[11px] font-medium text-slate-500">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/70">
+                <p className="text-[11px] font-medium text-stone-500">
                   Category: {item.category}
                 </p>
                 {onAddSuggestion && (
                   <button
                     type="button"
                     onClick={() => onAddSuggestion(item)}
-                    className="no-print inline-flex items-center gap-1 rounded-lg bg-teal-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-teal-700 transition-colors"
+                    className="no-print inline-flex items-center gap-1 rounded-lg bg-brand-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-brand-700 transition-colors"
                   >
                     <PlusIcon className="w-3 h-3" />
                     Add to Checklist

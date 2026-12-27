@@ -162,13 +162,13 @@ function CreateTripPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-teal-600">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand-600">
           Create Trip
         </p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-1 text-3xl font-bold tracking-tight text-stone-900">
           Plan a New Packing List
         </h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-stone-600">
           Tell us about your upcoming trip and PackPilot AI will pair live
           Open-Meteo weather with a personalized packing checklist you can
           customize and save.
@@ -178,13 +178,13 @@ function CreateTripPage() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6"
+        className="mt-8 bg-white border border-stone-200 rounded-xl p-6 sm:p-8  space-y-6"
       >
         {/* Destination */}
         <div>
           <label
             htmlFor="destination"
-            className="block text-sm font-semibold text-slate-900 mb-1.5"
+            className="block text-sm font-semibold text-stone-900 mb-1.5"
           >
             Destination (city / country) *
           </label>
@@ -201,15 +201,15 @@ function CreateTripPage() {
                 if (errors.destination) setErrors((p) => ({ ...p, destination: '' }));
               }}
               placeholder="e.g., Murree, Pakistan or London, UK"
-              className={`flex-1 rounded-xl border px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-                errors.destination ? 'border-rose-400' : 'border-slate-300'
+              className={`flex-1 rounded-xl border px-4 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500 ${
+                errors.destination ? 'border-rose-400' : 'border-stone-300'
               }`}
             />
             <button
               type="button"
               onClick={handleSearchLocation}
               disabled={isSearchingLocation}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-60 shrink-0"
+              className="rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-paper transition-colors disabled:opacity-60 shrink-0"
             >
               {isSearchingLocation ? 'Searching...' : 'Find Location'}
             </button>
@@ -226,8 +226,8 @@ function CreateTripPage() {
           )}
 
           {locationMatches.length > 0 && (
-            <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <p className="text-xs font-semibold text-slate-700 mb-2">
+            <div className="mt-3 rounded-xl border border-stone-200 bg-paper p-3">
+              <p className="text-xs font-semibold text-stone-700 mb-2">
                 Select the best matching location for weather forecast:
               </p>
               <div className="space-y-1.5">
@@ -243,15 +243,15 @@ function CreateTripPage() {
                       onClick={() => setSelectedLocation(loc)}
                       className={`w-full text-left flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-xs transition-colors ${
                         isSelected
-                          ? 'bg-teal-50 border-teal-500 text-teal-900 font-semibold'
-                          : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                          ? 'bg-brand-50 border-brand-500 text-brand-900 font-semibold'
+                          : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
                       }`}
                     >
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPinIcon className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                        <MapPinIcon className="w-3.5 h-3.5 text-brand-600 shrink-0" />
                         {label}
                       </span>
-                      <span className="text-[11px] text-slate-500 shrink-0">
+                      <span className="text-[11px] text-stone-500 shrink-0">
                         {loc.latitude.toFixed(2)}, {loc.longitude.toFixed(2)}
                       </span>
                     </button>
@@ -267,7 +267,7 @@ function CreateTripPage() {
           <div>
             <label
               htmlFor="departureDate"
-              className="block text-sm font-semibold text-slate-900 mb-1.5"
+              className="block text-sm font-semibold text-stone-900 mb-1.5"
             >
               Departure date *
             </label>
@@ -281,8 +281,8 @@ function CreateTripPage() {
                   setErrors((p) => ({ ...p, departureDate: '' }));
                 }
               }}
-              className={`w-full rounded-xl border px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-                errors.departureDate ? 'border-rose-400' : 'border-slate-300'
+              className={`w-full rounded-xl border px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-brand-500 ${
+                errors.departureDate ? 'border-rose-400' : 'border-stone-300'
               }`}
             />
             {errors.departureDate && (
@@ -295,7 +295,7 @@ function CreateTripPage() {
           <div>
             <label
               htmlFor="returnDate"
-              className="block text-sm font-semibold text-slate-900 mb-1.5"
+              className="block text-sm font-semibold text-stone-900 mb-1.5"
             >
               Return date *
             </label>
@@ -310,8 +310,8 @@ function CreateTripPage() {
                   setErrors((p) => ({ ...p, returnDate: '' }));
                 }
               }}
-              className={`w-full rounded-xl border px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-                errors.returnDate ? 'border-rose-400' : 'border-slate-300'
+              className={`w-full rounded-xl border px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-brand-500 ${
+                errors.returnDate ? 'border-rose-400' : 'border-stone-300'
               }`}
             />
             {errors.returnDate && (
@@ -323,11 +323,11 @@ function CreateTripPage() {
         </div>
 
         {/* Auto-calculated Duration */}
-        <div className="rounded-xl bg-sky-50 border border-sky-100 px-4 py-3 flex items-center gap-3">
-          <CalendarIcon className="w-5 h-5 text-sky-700 shrink-0" />
+        <div className="rounded-xl bg-stone-100 border border-stone-200 px-4 py-3 flex items-center gap-3">
+          <CalendarIcon className="w-5 h-5 text-stone-700 shrink-0" />
           <div className="text-sm">
             {duration > 0 ? (
-              <p className="text-sky-900">
+              <p className="text-stone-900">
                 Trip duration:{' '}
                 <strong className="font-bold">
                   {duration} {duration === 1 ? 'day' : 'days'}
@@ -335,7 +335,7 @@ function CreateTripPage() {
                 (calculated automatically from your selected dates)
               </p>
             ) : (
-              <p className="text-sky-800">
+              <p className="text-stone-800">
                 Select both dates to automatically calculate your trip duration.
               </p>
             )}
@@ -346,7 +346,7 @@ function CreateTripPage() {
         <div>
           <label
             htmlFor="travellers"
-            className="block text-sm font-semibold text-slate-900 mb-1.5"
+            className="block text-sm font-semibold text-stone-900 mb-1.5"
           >
             Number of travellers *
           </label>
@@ -360,8 +360,8 @@ function CreateTripPage() {
               setTravellers(e.target.value);
               if (errors.travellers) setErrors((p) => ({ ...p, travellers: '' }));
             }}
-            className={`w-36 rounded-xl border px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-              errors.travellers ? 'border-rose-400' : 'border-slate-300'
+            className={`w-36 rounded-xl border px-4 py-2.5 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-brand-500 ${
+              errors.travellers ? 'border-rose-400' : 'border-stone-300'
             }`}
           />
           {errors.travellers && (
@@ -373,7 +373,7 @@ function CreateTripPage() {
 
         {/* Travel Style */}
         <div>
-          <span className="block text-sm font-semibold text-slate-900 mb-2">
+          <span className="block text-sm font-semibold text-stone-900 mb-2">
             Travel style *
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -386,21 +386,21 @@ function CreateTripPage() {
                   onClick={() => setTravelStyle(style.id)}
                   className={`text-left rounded-xl border p-4 transition-colors ${
                     active
-                      ? 'border-teal-600 bg-teal-50/70 ring-1 ring-teal-600'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-brand-600 bg-brand-50/70 ring-1 ring-brand-600'
+                      : 'border-stone-200 bg-white hover:border-stone-300'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-bold text-slate-900">
+                    <span className="text-sm font-bold text-stone-900">
                       {style.label}
                     </span>
                     {active && (
-                      <span className="w-5 h-5 rounded-full bg-teal-600 text-white flex items-center justify-center">
+                      <span className="w-5 h-5 rounded-full bg-brand-600 text-white flex items-center justify-center">
                         <CheckIcon className="w-3 h-3" />
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-slate-600">{style.description}</p>
+                  <p className="mt-1 text-xs text-stone-600">{style.description}</p>
                 </button>
               );
             })}
@@ -409,10 +409,10 @@ function CreateTripPage() {
 
         {/* Planned Activities */}
         <div>
-          <span className="block text-sm font-semibold text-slate-900 mb-1">
+          <span className="block text-sm font-semibold text-stone-900 mb-1">
             Planned activities *
           </span>
-          <p className="text-xs text-slate-500 mb-3">
+          <p className="text-xs text-stone-500 mb-3">
             Select all activities that apply to your trip.
           </p>
           <div className="flex flex-wrap gap-2">
@@ -426,8 +426,8 @@ function CreateTripPage() {
                   aria-pressed={selected}
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                     selected
-                      ? 'bg-teal-600 border-teal-600 text-white'
-                      : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+                      ? 'bg-brand-600 border-brand-600 text-white'
+                      : 'bg-white border-stone-300 text-stone-700 hover:bg-paper'
                   }`}
                 >
                   {selected && <CheckIcon className="w-3.5 h-3.5" />}
@@ -444,14 +444,14 @@ function CreateTripPage() {
         </div>
 
         {/* Submit */}
-        <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p className="text-xs text-slate-500">
+        <div className="pt-4 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-xs text-stone-500">
             Weather comes live from Open-Meteo. Packing lists are generated with Gemini AI (with local sample fallback).
           </p>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700 transition-colors shadow-sm disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-700 transition-colors  disabled:opacity-60"
           >
             {isSubmitting ? 'Creating Trip...' : 'Generate Packing List'}
             <ArrowRightIcon className="w-4 h-4" />

@@ -13,25 +13,25 @@ function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const linkClasses = ({ isActive }) =>
-    `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+    `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
       isActive
-        ? 'bg-teal-50 text-teal-700'
-        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+        ? 'bg-brand-50 text-brand-700'
+        : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-stone-200">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link
             to="/"
-            className="flex items-center gap-2.5 text-slate-900 font-bold text-lg tracking-tight"
+            className="flex items-center gap-2.5 text-stone-900 font-semibold text-lg tracking-tight"
           >
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-teal-600 text-white shadow-sm">
-              <LogoIcon className="w-5 h-5" />
+            <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-600 text-white">
+              <LogoIcon className="w-4 h-4" />
             </span>
             <span>
-              PackPilot <span className="text-teal-600">AI</span>
+              PackPilot <span className="text-brand-600">AI</span>
             </span>
           </Link>
 
@@ -51,7 +51,7 @@ function Navbar() {
           <div className="hidden md:flex items-center">
             <Link
               to="/create"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-700 transition-colors"
             >
               <PlusIcon className="w-4 h-4" />
               New Trip
@@ -61,7 +61,7 @@ function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-100"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -71,7 +71,7 @@ function Navbar() {
 
         {mobileOpen && (
           <nav
-            className="md:hidden border-t border-slate-200 py-3 space-y-1"
+            className="md:hidden border-t border-stone-200 py-3 space-y-1"
             aria-label="Mobile navigation"
           >
             {NAV_ITEMS.map((item) => (
@@ -83,8 +83,8 @@ function Navbar() {
                 className={({ isActive }) =>
                   `block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-teal-50 text-teal-700'
-                      : 'text-slate-700 hover:bg-slate-100'
+                      ? 'bg-brand-50 text-brand-700'
+                      : 'text-stone-700 hover:bg-stone-100'
                   }`
                 }
               >

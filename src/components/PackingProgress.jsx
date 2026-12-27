@@ -6,13 +6,13 @@ function PackingProgress({ stats }) {
 
   return (
     <section
-      className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"
+      className="bg-white border border-stone-200 rounded-xl p-6 "
       aria-label="Packing progress summary"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">Packing Progress</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-lg font-bold text-stone-900">Packing Progress</h2>
+          <p className="text-sm text-stone-500">
             Updates automatically as you check off items.
           </p>
         </div>
@@ -20,34 +20,34 @@ function PackingProgress({ stats }) {
           className={`inline-flex items-center self-start sm:self-auto rounded-full px-3 py-1 text-sm font-bold ${
             isComplete
               ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-              : 'bg-teal-50 text-teal-700 border border-teal-200'
+              : 'bg-brand-50 text-brand-700 border border-brand-200'
           }`}
         >
           {percentage}% Complete
         </span>
       </div>
 
-      <div className="h-3 w-full rounded-full bg-slate-100 overflow-hidden mb-5">
+      <div className="h-3 w-full rounded-full bg-stone-100 overflow-hidden mb-5">
         <div
           className={`h-full rounded-full transition-all duration-300 ${
-            isComplete ? 'bg-emerald-500' : 'bg-teal-600'
+            isComplete ? 'bg-emerald-500' : 'bg-brand-600'
           }`}
           style={{ width: `${percentage}%` }}
         />
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
-          <p className="text-xs font-medium text-slate-500">Total Items</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{total}</p>
+        <div className="rounded-xl bg-paper border border-stone-100 p-3.5">
+          <p className="text-xs font-medium text-stone-500">Total Items</p>
+          <p className="mt-1 text-2xl font-bold text-stone-900">{total}</p>
         </div>
-        <div className="rounded-xl bg-teal-50/70 border border-teal-100 p-3.5">
-          <p className="text-xs font-medium text-teal-700">Packed</p>
-          <p className="mt-1 text-2xl font-bold text-teal-800">{packed}</p>
+        <div className="rounded-xl bg-brand-50/70 border border-brand-100 p-3.5">
+          <p className="text-xs font-medium text-brand-700">Packed</p>
+          <p className="mt-1 text-2xl font-bold text-brand-800">{packed}</p>
         </div>
-        <div className="rounded-xl bg-sky-50/70 border border-sky-100 p-3.5">
-          <p className="text-xs font-medium text-sky-700">Remaining</p>
-          <p className="mt-1 text-2xl font-bold text-sky-800">{remaining}</p>
+        <div className="rounded-xl bg-stone-50 border border-stone-200 p-3.5">
+          <p className="text-xs font-medium text-stone-700">Remaining</p>
+          <p className="mt-1 text-2xl font-bold text-stone-800">{remaining}</p>
         </div>
         <div className="rounded-xl bg-amber-50/70 border border-amber-100 p-3.5">
           <p className="text-xs font-medium text-amber-700">Important Left</p>

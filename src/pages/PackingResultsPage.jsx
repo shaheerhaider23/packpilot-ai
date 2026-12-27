@@ -172,22 +172,22 @@ function PackingResultsPage() {
   if (!trip) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-        <div className="bg-white border border-slate-200 rounded-2xl p-10 shadow-sm">
-          <h1 className="text-2xl font-bold text-slate-900">Trip not found</h1>
-          <p className="mt-2 text-sm text-slate-600">
+        <div className="bg-white border border-stone-200 rounded-xl p-10 ">
+          <h1 className="text-2xl font-bold text-stone-900">Trip not found</h1>
+          <p className="mt-2 text-sm text-stone-600">
             This packing plan may have been deleted or does not exist in your
             browser storage.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               to="/dashboard"
-              className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-700 transition-colors"
+              className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition-colors"
             >
               Back to Dashboard
             </Link>
             <Link
               to="/create"
-              className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+              className="rounded-xl border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-700 hover:bg-paper transition-colors"
             >
               Create New Trip
             </Link>
@@ -267,37 +267,37 @@ function PackingResultsPage() {
     selectedCategory === 'All' ? PACKING_CATEGORIES : [selectedCategory];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       {/* Breadcrumb */}
-      <div className="text-xs font-medium text-slate-500">
-        <Link to="/dashboard" className="hover:text-teal-700">
+      <div className="text-xs font-medium text-stone-500">
+        <Link to="/dashboard" className="hover:text-brand-700">
           Dashboard
         </Link>
         <span className="mx-2">/</span>
-        <Link to="/trips" className="hover:text-teal-700">
+        <Link to="/trips" className="hover:text-brand-700">
           My Trips
         </Link>
         <span className="mx-2">/</span>
-        <span className="text-slate-800">{trip.destination}</span>
+        <span className="text-stone-800">{trip.destination}</span>
       </div>
 
       {/* Trip Summary Header */}
-      <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <section className="bg-white border border-stone-200 rounded-xl p-6 ">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 border border-teal-100 px-3 py-1 text-xs font-semibold text-teal-700">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 border border-brand-100 px-3 py-1 text-xs font-semibold text-brand-700">
                 <MapPinIcon className="w-3.5 h-3.5" />
                 Packing Plan
               </span>
-              <span className="inline-flex items-center rounded-full bg-sky-50 border border-sky-100 px-3 py-1 text-xs font-semibold text-sky-700">
+              <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-3 py-1 text-xs font-semibold text-stone-700">
                 {trip.travelStyle}
               </span>
 
               {/* Clear Source Status Label */}
               {isGenerating ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-semibold text-indigo-700">
-                  <span className="w-2.5 h-2.5 rounded-full border-2 border-indigo-600 border-t-transparent animate-spin" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 border border-stone-300 px-3 py-1 text-xs font-semibold text-stone-800">
+                  <span className="w-2.5 h-2.5 rounded-full border-2 border-brand-600 border-t-transparent animate-spin" />
                   Generating Packing List...
                 </span>
               ) : isAiGenerated ? (
@@ -312,18 +312,18 @@ function PackingResultsPage() {
               )}
             </div>
 
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+            <h1 className="mt-3 text-3xl font-bold tracking-tight text-stone-900">
               {trip.destination}
             </h1>
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-stone-600">
               <span className="inline-flex items-center gap-1.5">
-                <CalendarIcon className="w-4 h-4 text-teal-600" />
+                <CalendarIcon className="w-4 h-4 text-brand-600" />
                 {formatDate(trip.departureDate)} &ndash; {formatDate(trip.returnDate)} (
                 {trip.duration} {trip.duration === 1 ? 'day' : 'days'})
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <UsersIcon className="w-4 h-4 text-teal-600" />
+                <UsersIcon className="w-4 h-4 text-brand-600" />
                 {trip.travellers} {trip.travellers === 1 ? 'traveller' : 'travellers'}
               </span>
             </div>
@@ -333,7 +333,7 @@ function PackingResultsPage() {
                 {trip.activities.map((activity) => (
                   <span
                     key={activity}
-                    className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
+                    className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700"
                   >
                     {activity}
                   </span>
@@ -342,42 +342,25 @@ function PackingResultsPage() {
             )}
           </div>
 
-          <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 max-w-sm">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
-                <SparklesIcon className="w-4 h-4 text-teal-600 shrink-0" />
-                {isGenerating
-                  ? 'Generating Packing List...'
-                  : isAiGenerated
-                  ? 'AI Generated'
-                  : 'Sample Packing List'}
-              </div>
-              {!isGenerating && (
-                <button
-                  type="button"
-                  onClick={handleRetryAi}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
-                >
-                  <RefreshIcon className="w-3 h-3" />
-                  {isAiGenerated ? 'Regenerate' : 'Retry AI'}
-                </button>
-              )}
+          {!isGenerating && (
+            <div className="shrink-0">
+              <button
+                type="button"
+                onClick={handleRetryAi}
+                className="no-print inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-700 hover:bg-stone-100 transition-colors"
+              >
+                <RefreshIcon className="w-3.5 h-3.5" />
+                {isAiGenerated ? 'Regenerate List' : 'Retry AI'}
+              </button>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              {isGenerating
-                ? 'Waiting for live weather and requesting a personalized Gemini AI packing list...'
-                : isAiGenerated
-                ? `Generated securely via Gemini (${trip.aiModel || 'gemini-3.5-flash-lite'}) and saved to your browser.`
-                : 'Showing locally generated sample recommendations. Live weather comes from Open-Meteo.'}
-            </p>
-          </div>
+          )}
         </div>
       </section>
 
       {/* AI Error / Fallback Banner */}
       {!isGenerating && aiError && (
         <section
-          className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="rounded-xl bg-amber-50 border border-amber-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           role="alert"
         >
           <div className="flex items-start gap-3">
@@ -423,37 +406,37 @@ function PackingResultsPage() {
       {/* AI Loading Card */}
       {isGenerating ? (
         <section
-          className="bg-white border border-slate-200 rounded-2xl p-10 text-center shadow-sm"
+          className="bg-white border border-stone-200 rounded-xl p-10 text-center "
           aria-live="polite"
         >
-          <div className="mx-auto w-8 h-8 rounded-full border-3 border-teal-600 border-t-transparent animate-spin" />
-          <h2 className="mt-4 text-lg font-bold text-slate-900">
+          <div className="mx-auto w-8 h-8 rounded-full border-3 border-brand-600 border-t-transparent animate-spin" />
+          <h2 className="mt-4 text-lg font-bold text-stone-900">
             Generating Packing List...
           </h2>
-          <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
+          <p className="mt-2 text-sm text-stone-600 max-w-md mx-auto">
             PackPilot AI is personalizing your checklist for {trip.destination} using
             your trip details and available weather data.
           </p>
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-stone-500">
             PDF download will be enabled as soon as your packing list is ready.
           </p>
         </section>
       ) : (
         <>
           {/* Quick Actions Toolbar */}
-          <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-5 py-3.5 shadow-sm">
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 bg-white border border-stone-200 rounded-xl px-5 py-3.5 ">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => handleMarkAllPacked(true)}
-                className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-paper transition-colors"
               >
                 Mark All Packed
               </button>
               <button
                 type="button"
                 onClick={() => handleMarkAllPacked(false)}
-                className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-paper transition-colors"
               >
                 Reset Checklist
               </button>
@@ -464,7 +447,7 @@ function PackingResultsPage() {
                 type="button"
                 onClick={handlePrintPage}
                 disabled={trip.items.length === 0}
-                className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-paper transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Print View
               </button>
@@ -472,7 +455,7 @@ function PackingResultsPage() {
                 type="button"
                 onClick={handleDownloadPdf}
                 disabled={pdfLoading || isGenerating || trip.items.length === 0}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed "
               >
                 {pdfLoading ? (
                   <span className="w-3.5 h-3.5 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -510,14 +493,14 @@ function PackingResultsPage() {
 
           {/* AI / Plan Summary above categories */}
           {trip.summary && (
-            <section className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+            <section className="bg-white border border-stone-200 rounded-xl p-5 ">
               <div className="flex items-center gap-2 mb-1.5">
-                <SparklesIcon className="w-4 h-4 text-teal-600 shrink-0" />
-                <h2 className="text-sm font-bold text-slate-900">
+                <SparklesIcon className="w-4 h-4 text-brand-600 shrink-0" />
+                <h2 className="text-sm font-bold text-stone-900">
                   {isAiGenerated ? 'AI Packing Summary' : 'Packing Plan Summary'}
                 </h2>
               </div>
-              <p className="text-sm leading-relaxed text-slate-600">
+              <p className="text-sm leading-relaxed text-stone-600">
                 {trip.summary}
               </p>
             </section>
@@ -536,8 +519,8 @@ function PackingResultsPage() {
               onClick={() => setSelectedCategory('All')}
               className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
                 selectedCategory === 'All'
-                  ? 'bg-teal-600 text-white'
-                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                  ? 'bg-brand-600 text-white'
+                  : 'bg-white border border-stone-200 text-stone-700 hover:bg-paper'
               }`}
             >
               All ({trip.items.length})
@@ -556,8 +539,8 @@ function PackingResultsPage() {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
                     selectedCategory === category
-                      ? 'bg-teal-600 text-white'
-                      : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                      ? 'bg-brand-600 text-white'
+                      : 'bg-white border border-stone-200 text-stone-700 hover:bg-paper'
                   }`}
                 >
                   {category} ({count})
@@ -581,17 +564,17 @@ function PackingResultsPage() {
               return (
                 <section
                   key={category}
-                  className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm"
+                  className="bg-white border border-stone-200 rounded-xl p-5 sm:p-6 "
                 >
-                  <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
-                    <h2 className="text-lg font-bold text-slate-900">{category}</h2>
-                    <span className="text-xs font-semibold text-slate-500">
+                  <div className="flex items-center justify-between gap-2 pb-4 border-b border-stone-100">
+                    <h2 className="text-lg font-bold text-stone-900">{category}</h2>
+                    <span className="text-xs font-semibold text-stone-500">
                       {packedCount} / {categoryItems.length} packed
                     </span>
                   </div>
 
                   {categoryItems.length === 0 ? (
-                    <p className="mt-4 text-sm text-slate-500">
+                    <p className="mt-4 text-sm text-stone-500">
                       No items in this category yet. Use the form above to add a
                       custom item.
                     </p>
