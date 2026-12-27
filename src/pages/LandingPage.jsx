@@ -61,8 +61,8 @@ function LandingPage() {
     <div className="bg-paper">
       {/* Hero Section */}
       <section className="bg-white border-b border-stone-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 py-16 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 border border-brand-100 px-3.5 py-1 text-xs font-semibold text-brand-700">
                 <SparklesIcon className="w-3.5 h-3.5" />
@@ -111,7 +111,7 @@ function LandingPage() {
       </section>
 
       {/* Features Overview */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 py-20">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-wider text-brand-600">
             Features
@@ -145,7 +145,7 @@ function LandingPage() {
 
       {/* How It Works */}
       <section className="bg-white border-y border-stone-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 py-20">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-wider text-brand-600">
               How It Works

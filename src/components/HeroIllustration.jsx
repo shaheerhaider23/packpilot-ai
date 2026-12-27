@@ -1,8 +1,27 @@
+import { useState } from 'react';
+
+const INITIAL_PREVIEW_ITEMS = [
+  { id: 'fleece', label: 'Layered fleece jacket', meta: 'Clothing', done: true },
+  { id: 'boots', label: 'Grippy hiking boots', meta: 'Footwear', done: true },
+  { id: 'camera', label: 'Camera & spare battery', meta: 'Activity', done: false },
+];
+
 function HeroIllustration() {
+  const [items, setItems] = useState(INITIAL_PREVIEW_ITEMS);
+
+  const toggleItem = (id) => {
+    setItems((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, done: !item.done } : item))
+    );
+  };
+
+  const completed = items.filter((item) => item.done).length;
+  const percent = Math.round((completed / items.length) * 100);
+
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
-      {/* Main preview card representing PackPilot AI planning experience */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-6">
+      {/* Main interactive preview card */}
+      <div className="bg-white border border-stone-200 rounded-2xl p-6">
         <div className="flex items-center justify-between pb-4 border-b border-stone-100">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-700">
@@ -47,20 +66,19 @@ function HeroIllustration() {
           </svg>
         </div>
 
-        {/* Mini checklist preview */}
-        <div className="mt-4 space-y-2">
-          {[
-            { label: 'Layered fleece jacket', meta: 'Clothing', done: true },
-            { label: 'Grippy hiking boots', meta: 'Footwear', done: true },
-            { label: 'Camera & spare battery', meta: 'Activity', done: false },
-          ].map((item) => (
-            <div
-              key={item.label}
-              className="flex items-center justify-between rounded-lg border border-stone-200/80 bg-paper px-3.5 py-2.5"
+        {/* Interactive checklist preview */}
+        <div className="mt-5 space-y-2.5">
+          {items.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => toggleItem(item.id)}
+              aria-pressed={item.done}
+              className="w-full flex items-center justify-between rounded-lg border border-stone-200/80 bg-paper px-4 py-3 text-left hover:border-brand-200 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
                 <span
-                  className={`w-4 h-4 rounded flex items-center justify-center border ${
+                  className={`w-4 h-4 rounded flex items-center justify-center border transition-colors ${
                     item.done
                       ? 'bg-brand-600 border-brand-600 text-white'
                       : 'bg-white border-stone-300'
@@ -75,6 +93,7 @@ function HeroIllustration() {
                       strokeWidth="3"
                       strokeLinecap="round"
                       strokeLinejoin="round"
+                      aria-hidden="true"
                     >
                       <path d="M20 6 9 17l-5-5" />
                     </svg>
@@ -89,17 +108,20 @@ function HeroIllustration() {
                 </span>
               </div>
               <span className="text-xs text-stone-500">{item.meta}</span>
-            </div>
+            </button>
           ))}
         </div>
 
-        <div className="mt-4 pt-4 border-t border-stone-100">
+        <div className="mt-5 pt-4 border-t border-stone-100">
           <div className="flex items-center justify-between text-xs font-medium mb-1.5">
             <span className="text-stone-600">Packing progress</span>
-            <span className="text-brand-700 font-semibold">67% ready</span>
+            <span className="text-brand-700 font-semibold">{percent}% ready</span>
           </div>
           <div className="h-1.5 w-full rounded-full bg-stone-100 overflow-hidden">
-            <div className="h-full w-2/3 rounded-full bg-brand-600" />
+            <div
+              className="h-full rounded-full bg-brand-600 transition-all duration-300"
+              style={{ width: `${percent}%` }}
+            />
           </div>
         </div>
       </div>
