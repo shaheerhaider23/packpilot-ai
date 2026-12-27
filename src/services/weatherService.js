@@ -1,5 +1,9 @@
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
+const REGION_HINT_ALIASES = new Map([
+  ['kp', 'khyber pakhtunkhwa'],
+  ['kpk', 'khyber pakhtunkhwa'],
+]);
 export const MAX_FORECAST_DAYS = 16;
 
 /**
@@ -142,7 +146,7 @@ export function getForecastCoverage(departureDate, returnDate, referenceDate = n
 
 /**
  * Searches Open-Meteo Geocoding API for matching destination cities.
- * Supports inputs like "Murree" or "Murree, Pakistan".
+ * Supports inputs like "Murree", "Murree, Pakistan", and "Kalam KPK".
  */
 export async function searchLocations(query, count = 5) {
   const trimmed = (query || '').trim();
@@ -151,8 +155,19 @@ export async function searchLocations(query, count = 5) {
   }
 
   const parts = trimmed.split(',').map((p) => p.trim()).filter(Boolean);
-  const cityQuery = parts[0] || trimmed;
-  const countryHint = parts.slice(1).join(' ').toLowerCase();
+  let cityQuery = parts[0] || trimmed;
+  const locationHints = parts.slice(1);
+  const regionSuffix = cityQuery.match(/^(.*?)\s+(KP|KPK)$/i);
+  if (regionSuffix) {
+    cityQuery = regionSuffix[1].trim();
+    locationHints.unshift(regionSuffix[2]);
+  }
+  const normalizedHints = locationHints
+    .map((hint) => {
+      const normalized = hint.toLowerCase();
+      return REGION_HINT_ALIASES.get(normalized) || normalized;
+    })
+    .filter(Boolean);
 
   const url = `${GEOCODING_URL}?name=${encodeURIComponent(cityQuery)}&count=${count}&language=en&format=json`;
   const response = await fetch(url);
@@ -175,18 +190,20 @@ export async function searchLocations(query, count = 5) {
     timezone: item.timezone || 'auto',
   }));
 
-  if (!countryHint) {
+  if (normalizedHints.length === 0) {
     return normalized;
   }
 
-  // Move results matching the user's country/region hint to the front
+  // Move results matching any supplied country/region hint to the front.
   return [...normalized].sort((a, b) => {
-    const aMatches =
-      a.country.toLowerCase().includes(countryHint) ||
-      a.admin1.toLowerCase().includes(countryHint);
-    const bMatches =
-      b.country.toLowerCase().includes(countryHint) ||
-      b.admin1.toLowerCase().includes(countryHint);
+    const matchesHint = (location) =>
+      normalizedHints.some(
+        (hint) =>
+          location.country.toLowerCase().includes(hint) ||
+          location.admin1.toLowerCase().includes(hint)
+      );
+    const aMatches = matchesHint(a);
+    const bMatches = matchesHint(b);
     if (aMatches === bMatches) return 0;
     return aMatches ? -1 : 1;
   });

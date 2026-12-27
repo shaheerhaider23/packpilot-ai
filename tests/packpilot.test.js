@@ -276,6 +276,38 @@ describe('weatherService & weatherRecommendations', () => {
     assert.equal(matches[0].country, 'United Kingdom');
   });
 
+  test('searchLocations recognizes KPK as a region suffix with or without a comma', async () => {
+    globalThis.fetch = async () => ({
+      ok: true,
+      json: async () => ({
+        results: [
+          {
+            id: 1,
+            name: 'Kalam',
+            admin1: 'Lorestan Province',
+            country: 'Iran',
+            latitude: 34.15,
+            longitude: 47.98,
+          },
+          {
+            id: 2,
+            name: 'Kalam',
+            admin1: 'Khyber Pakhtunkhwa',
+            country: 'Pakistan',
+            latitude: 35.48,
+            longitude: 72.58,
+          },
+        ],
+      }),
+    });
+
+    for (const query of ['Kalam KPK', 'Kalam, KPK']) {
+      const matches = await searchLocations(query, 5);
+      assert.equal(matches[0].country, 'Pakistan');
+      assert.equal(matches[0].admin1, 'Khyber Pakhtunkhwa');
+    }
+  });
+
   test('fetchWeatherForecast handles out-of-range dates without calling API', async () => {
     let fetchCalled = false;
     globalThis.fetch = async () => {
